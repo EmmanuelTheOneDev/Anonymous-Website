@@ -1,0 +1,91 @@
+﻿export type DemoProduct = {
+  id: string;
+  name: string;
+  category: "Phone" | "Gadget";
+  priceLabel: string;
+  condition: string;
+  image: string;
+  gallery: string[];
+};
+
+// Catalogue preview for layout review. Replace with published stock from the admin dashboard.
+const u = (id: string, w = 1200) =>
+  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
+
+export const demoProducts: DemoProduct[] = [
+  {
+    id: "iphone-14-pro",
+    name: "iPhone 14 Pro",
+    category: "Phone",
+    priceLabel: "₦850,000 · Negotiable",
+    condition: "UK used",
+    image: u("photo-1605236453806-6ff36851218e"),
+    gallery: [
+      u("photo-1510557880182-3d4d3cba35a5"),
+      u("photo-1592750475338-74b7b21085ab"),
+      u("photo-1523206489230-c012c64b2b48"),
+    ],
+  },
+  {
+    id: "samsung-galaxy-s23",
+    name: "Samsung Galaxy S23",
+    category: "Phone",
+    priceLabel: "₦520,000",
+    condition: "Used",
+    image: u("photo-1610945265064-0e34e5519bbf"),
+    gallery: [
+      u("photo-1617975407171-bbba3c2413fa"),
+      u("photo-1598327105666-5b89351aff97"),
+      u("photo-1512941937669-90a1b58e7e9c"),
+    ],
+  },
+  {
+    id: "macbook-pro-14",
+    name: 'MacBook Pro 14"',
+    category: "Gadget",
+    priceLabel: "Price on request",
+    condition: "UK used",
+    image: u("photo-1517336714731-489689fd1ca8"),
+    gallery: [
+      u("photo-1611186871348-b1ce696e52c9"),
+      u("photo-1496181133206-80ce9b88a853"),
+    ],
+  },
+  {
+    id: "smart-watch",
+    name: "Smart Watch",
+    category: "Gadget",
+    priceLabel: "₦180,000",
+    condition: "New",
+    image: u("photo-1708247804802-6851ddd47234"),
+    gallery: [
+      u("photo-1508685096489-7aacd43bd3b1"),
+      u("photo-1546868871-7041f2a55e12"),
+      u("photo-1696688713460-de12ac76ebc6"),
+    ],
+  },
+  {
+    id: "wireless-headphones",
+    name: "Wireless Headphones",
+    category: "Gadget",
+    priceLabel: "₦95,000",
+    condition: "New",
+    image: u("photo-1567923081198-feb88787bcd2"),
+    gallery: [
+      u("photo-1498049794561-7780e7231661"),
+      u("photo-1793723786467-52c0103c8268"),
+    ],
+  },
+  {
+    id: "mirrorless-camera",
+    name: "Mirrorless Camera",
+    category: "Gadget",
+    priceLabel: "₦640,000 · Negotiable",
+    condition: "Used",
+    image: u("photo-1788799172507-b73de152ebd0"),
+    gallery: [
+      u("photo-1526170375885-4d8ecf77b99f"),
+      u("photo-1641750177581-839eab7f602b"),
+    ],
+  },
+];

@@ -144,11 +144,13 @@ export function AdminProducts() {
       setImages([]);
       setCopied(false);
     } catch (cause) {
-      setError(
-        cause instanceof Error && cause.message.toLowerCase().includes("quota")
-          ? "Browser storage is full. Remove a product or reset demo data, then try again."
-          : "Could not save the product. Please try again.",
-      );
+      if (cause instanceof Error && cause.message.toLowerCase().includes("quota")) {
+        setError("Browser storage is full. Remove a product or reset demo data, then try again.");
+      } else if (cause instanceof Error && cause.message) {
+        setError(`Could not save the product: ${cause.message}`);
+      } else {
+        setError("Could not save the product. Please try again.");
+      }
     } finally {
       setSaving(false);
     }

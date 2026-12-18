@@ -1,4 +1,4 @@
-import { uniqueImageUrls } from "@/lib/images";
+﻿import { uniqueImageUrls } from "@/lib/images";
 import type { AdminProduct, PricingMode, ProductCategory } from "./types";
 
 export type ProductCondition = "New" | "Used" | "UK used";
@@ -11,6 +11,7 @@ export type NewProductInput = {
   priceMode: PricingMode;
   price?: number | null;
   imageUrls: string[];
+  description?: string;
   now?: Date;
 };
 
@@ -28,6 +29,7 @@ export function buildNewProduct(input: NewProductInput): AdminProduct {
   const images = uniqueImageUrls(input.imageUrls);
   const [cover, ...gallery] = images;
   const now = input.now ?? new Date();
+  const description = input.description?.trim();
 
   return {
     id: input.id,
@@ -35,7 +37,7 @@ export function buildNewProduct(input: NewProductInput): AdminProduct {
     name: input.name.trim(),
     category: input.category,
     condition: input.condition,
-    description: `${input.name.trim()} — added from the admin workspace.`,
+    description: description || `${input.name.trim()} — added from the admin workspace.`,
     pricingMode: input.priceMode,
     price: input.priceMode === "price_on_request" ? null : input.price ?? null,
     image: cover ?? "",

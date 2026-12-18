@@ -4,6 +4,7 @@
   category: "Phone" | "Gadget";
   priceLabel: string;
   condition: string;
+  description: string;
   image: string;
   imageBlur: string;
   gallery: string[];
@@ -25,6 +26,7 @@ export const demoProducts: DemoProduct[] = [
     category: "Phone",
     priceLabel: "₦850,000 · Negotiable",
     condition: "UK used",
+    description: "128GB, Deep Purple. Battery health is strong, Face ID and cameras tested. Comes with a clean body and original display.",
     image: u("photo-1605236453806-6ff36851218e"),
     imageBlur: blur("photo-1605236453806-6ff36851218e"),
     gallery: [
@@ -44,6 +46,7 @@ export const demoProducts: DemoProduct[] = [
     category: "Phone",
     priceLabel: "₦520,000",
     condition: "Used",
+    description: "256GB. Clean screen, no cracks, fully tested. Good everyday performance with a sharp camera.",
     image: u("photo-1610945265064-0e34e5519bbf"),
     imageBlur: blur("photo-1610945265064-0e34e5519bbf"),
     gallery: [
@@ -63,6 +66,7 @@ export const demoProducts: DemoProduct[] = [
     category: "Gadget",
     priceLabel: "Price on request",
     condition: "UK used",
+    description: "M-series Pro model, sharp display, and solid battery life. Ideal for work, design, and everyday use. Ask for exact specs and storage.",
     image: u("photo-1517336714731-489689fd1ca8"),
     imageBlur: blur("photo-1517336714731-489689fd1ca8"),
     gallery: [
@@ -80,6 +84,7 @@ export const demoProducts: DemoProduct[] = [
     category: "Gadget",
     priceLabel: "₦180,000",
     condition: "New",
+    description: "Brand new, sealed. Fitness tracking, notifications, and all-day battery. Compatible with most smartphones.",
     image: u("photo-1708247804802-6851ddd47234"),
     imageBlur: blur("photo-1708247804802-6851ddd47234"),
     gallery: [
@@ -99,6 +104,7 @@ export const demoProducts: DemoProduct[] = [
     category: "Gadget",
     priceLabel: "₦95,000",
     condition: "New",
+    description: "New wireless headphones with clear sound and comfortable fit. Great for calls, music, and travel.",
     image: u("photo-1567923081198-feb88787bcd2"),
     imageBlur: blur("photo-1567923081198-feb88787bcd2"),
     gallery: [
@@ -116,6 +122,7 @@ export const demoProducts: DemoProduct[] = [
     category: "Gadget",
     priceLabel: "₦640,000 · Negotiable",
     condition: "Used",
+    description: "Clean body, lens and sensor checked. Good for content creation and photography. Comes ready for inspection.",
     image: u("photo-1788799172507-b73de152ebd0"),
     imageBlur: blur("photo-1788799172507-b73de152ebd0"),
     gallery: [

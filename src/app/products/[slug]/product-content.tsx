@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { Reveal } from "@/components/motion/reveal";
+import { DemoProductCard } from "@/components/showroom/demo-product-card";
 import { ExpandableGallery } from "@/components/showroom/expandable-gallery";
 import { getPublicConfig } from "@/lib/config";
 import { getShowroomProducts } from "@/lib/showroom-products";
@@ -12,13 +13,17 @@ export async function ProductContent({ params }: { params: Promise<{ slug: strin
   if (!product) notFound();
 
   const isDemo = source === "demo";
-  const images = product.gallery.length ? product.gallery : [product.image];
-  const blurUrls = isDemo && "galleryBlur" in product ? product.galleryBlur : undefined;
+  const images = product.gallery.length ? [product.image, ...product.gallery] : [product.image];
+  const blurUrls = isDemo && "galleryBlur" in product ? [product.imageBlur, ...product.galleryBlur] : undefined;
   const cfg = getPublicConfig(process.env);
   const wa = buildWhatsAppLink({
     phone: cfg.whatsappNumber,
     message: `Hello Anonymous phones/gadgets, I'm interested in ${product.name}. Is it still available?`,
   });
+
+  const similar = products
+    .filter((p) => p.id !== product.id && p.category === product.category)
+    .slice(0, 4);
 
   return (
     <>
@@ -43,9 +48,21 @@ export async function ProductContent({ params }: { params: Promise<{ slug: strin
             <p className="mt-1 font-medium text-petrol">{product.condition}</p>
             <p className="mt-5 text-sm text-ink-muted">Price</p>
             <p className="mt-1 text-xl font-semibold text-copper">{product.priceLabel}</p>
+
+            {product.description ? (
+              <div className="mt-6">
+                <p className="text-sm text-ink-muted">Description</p>
+                <p className="mt-1 text-sm leading-7 text-ink">{product.description}</p>
+              </div>
+            ) : null}
+
             <div className="mt-6 rounded-xl bg-paper-2 p-4 text-sm leading-6 text-ink-muted">
-              <p className="font-medium text-ink">What happens next?</p>
-              <p className="mt-1">WhatsApp opens with a prepared draft. Review it and press Send. Attach photos inside WhatsApp if needed.</p>
+              <p className="font-medium text-ink">Before you message us</p>
+              <ul className="mt-2 space-y-1.5">
+                <li>• Confirm availability and the final price on WhatsApp.</li>
+                <li>• Ask for any extra photos or details you need.</li>
+                <li>• You can inspect the device in person before paying.</li>
+              </ul>
             </div>
             <a href={wa} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex rounded-full bg-[#1f7a5a] px-5 py-3 text-sm font-semibold text-white">
               {isDemo ? "Ask about this sample" : "Ask about this item"}
@@ -56,6 +73,27 @@ export async function ProductContent({ params }: { params: Promise<{ slug: strin
           </div>
         </Reveal>
       </div>
+
+      {similar.length > 0 ? (
+        <Reveal delay={0.15}>
+          <section className="mt-14 border-t border-line pt-10" aria-labelledby="similar-products">
+            <div className="flex items-end justify-between gap-4">
+              <div>
+                <p className="text-sm font-medium text-copper">More like this</p>
+                <h2 id="similar-products" className="mt-2 font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight text-petrol sm:text-3xl">
+                  Similar products
+                </h2>
+              </div>
+              <p className="text-sm text-ink-muted">{similar.length} in {product.category.toLowerCase()}s</p>
+            </div>
+            <div className="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+              {similar.map((item, i) => (
+                <DemoProductCard key={item.id} product={item} index={i} />
+              ))}
+            </div>
+          </section>
+        </Reveal>
+      ) : null}
     </>
   );
 }

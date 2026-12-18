@@ -1,4 +1,4 @@
-import { createClient } from "@supabase/supabase-js";
+﻿import { createClient } from "@supabase/supabase-js";
 import { connection } from "next/server";
 import { productFromRow, type Row } from "@/lib/admin/mappers";
 import type { AdminProduct } from "@/lib/admin/types";
@@ -57,6 +57,7 @@ export function toDemoProduct(product: AdminProduct): DemoProduct | null {
         price_amount: product.price,
       }),
       condition: product.condition,
+      description: product.description?.trim() || "",
       image: images[0],
       imageBlur: toBlurUrl(images[0]),
       gallery: images.slice(1),

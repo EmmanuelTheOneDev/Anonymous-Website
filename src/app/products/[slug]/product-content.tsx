@@ -13,6 +13,7 @@ export async function ProductContent({ params }: { params: Promise<{ slug: strin
 
   const isDemo = source === "demo";
   const images = product.gallery.length ? product.gallery : [product.image];
+  const blurUrls = isDemo && "galleryBlur" in product ? product.galleryBlur : undefined;
   const cfg = getPublicConfig(process.env);
   const wa = buildWhatsAppLink({
     phone: cfg.whatsappNumber,
@@ -34,7 +35,7 @@ export async function ProductContent({ params }: { params: Promise<{ slug: strin
       </Reveal>
       <div className="mt-8 grid gap-8 lg:grid-cols-[1.3fr_0.7fr]">
         <Reveal delay={0.05}>
-          <ExpandableGallery images={images} title={product.name} />
+          <ExpandableGallery images={images} title={product.name} blurUrls={blurUrls} />
         </Reveal>
         <Reveal delay={0.1}>
           <div className="rounded-2xl border border-line bg-white p-6 shadow-sm">

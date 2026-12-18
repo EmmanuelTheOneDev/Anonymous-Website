@@ -24,6 +24,10 @@ export function DemoProductCard({ product, index }: { product: DemoProduct; inde
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.07]"
+          placeholder="blur"
+          blurDataURL={product.galleryBlur?.[0] ?? product.imageBlur}
+          loading="lazy"
+          quality={85}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#132627]/45 via-transparent to-transparent" />
         <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-petrol backdrop-blur">

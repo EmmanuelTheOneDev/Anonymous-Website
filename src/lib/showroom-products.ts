@@ -18,6 +18,31 @@ export type ShowroomFetcher = () => Promise<{
   error: { message: string } | null;
 }>;
 
+function toBlurUrl(url: string): string {
+  if (!url) return "";
+  // For Supabase Storage URLs, add transform params for tiny blur
+  if (url.includes("supabase.co/storage/v1/object/public/")) {
+    const [base, query] = url.split("?", 2);
+    const params = new URLSearchParams(query ?? "");
+    params.set("w", "10");
+    params.set("q", "20");
+    params.set("auto", "format");
+    params.set("fit", "crop");
+    return `${base}?${params.toString()}`;
+  }
+  // For Unsplash URLs, add transform params
+  if (url.includes("images.unsplash.com")) {
+    const [base, query] = url.split("?", 2);
+    const params = new URLSearchParams(query ?? "");
+    params.set("w", "10");
+    params.set("q", "20");
+    params.set("auto", "format");
+    params.set("fit", "crop");
+    return `${base}?${params.toString()}`;
+  }
+  return url;
+}
+
 export function toDemoProduct(product: AdminProduct): DemoProduct | null {
   const images = uniqueImageUrls([product.image, ...product.gallery]);
   if (!images.length) return null;
@@ -33,7 +58,9 @@ export function toDemoProduct(product: AdminProduct): DemoProduct | null {
       }),
       condition: product.condition,
       image: images[0],
+      imageBlur: toBlurUrl(images[0]),
       gallery: images.slice(1),
+      galleryBlur: images.slice(1).map(toBlurUrl),
     };
   } catch {
     // A publish-ready product must have a valid price and at least one image.

@@ -46,6 +46,11 @@ export function ProductAccordion({ items }: { items: DemoProduct[] }) {
               fill
               sizes="(max-width: 1024px) 100vw, 40vw"
               className={`object-cover transition-transform duration-700 ${isActive ? "scale-100" : "scale-105 group-hover:scale-100"}`}
+              placeholder="blur"
+              blurDataURL={
+                item.galleryBlur?.[1] ?? item.galleryBlur?.[0] ?? item.imageBlur
+              }
+              quality={85}
             />
             <div
               className={`absolute inset-0 transition-colors duration-500 ${

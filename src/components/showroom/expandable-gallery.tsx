@@ -3,7 +3,15 @@ import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
-export function ExpandableGallery({ images, title }: { images: string[]; title: string }) {
+export function ExpandableGallery({
+  images,
+  title,
+  blurUrls,
+}: {
+  images: string[];
+  title: string;
+  blurUrls?: string[];
+}) {
   const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(false);
   const reduce = useReducedMotion();
@@ -26,7 +34,16 @@ export function ExpandableGallery({ images, title }: { images: string[]; title: 
             transition={{ duration: 0.25 }}
             className="absolute inset-0"
           >
-            <Image src={images[index]} alt={`${title} angle ${index + 1}`} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+            <Image
+              src={images[index]}
+              alt={`${title} angle ${index + 1}`}
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover"
+              placeholder="blur"
+              blurDataURL={blurUrls?.[index]}
+              quality={85}
+            />
           </motion.div>
         </AnimatePresence>
         <span className="absolute bottom-3 right-3 rounded-full bg-black/55 px-3 py-1 text-xs text-white backdrop-blur">
@@ -42,7 +59,16 @@ export function ExpandableGallery({ images, title }: { images: string[]; title: 
             aria-label={`View ${title} image ${i + 1}`}
             className={`relative h-16 w-20 shrink-0 overflow-hidden rounded-lg border-2 transition-colors ${i === index ? "border-copper" : "border-transparent hover:border-sea-mist"}`}
           >
-            <Image src={src} alt="" fill sizes="80px" className="object-cover" />
+            <Image
+              src={src}
+              alt=""
+              fill
+              sizes="80px"
+              className="object-cover"
+              placeholder="blur"
+              blurDataURL={blurUrls?.[i]}
+              quality={75}
+            />
           </button>
         ))}
       </div>

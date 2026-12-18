@@ -49,6 +49,9 @@ export function FeaturedPresentation({ items }: { items: DemoProduct[] }) {
               className="object-cover"
               loading={index === 0 ? "eager" : "lazy"}
               preload={index === 0}
+              placeholder="blur"
+              blurDataURL={product.imageBlur}
+              quality={85}
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[#0c2020]/95 via-[#0c2020]/70 to-[#0c2020]/10" />
           </motion.div>

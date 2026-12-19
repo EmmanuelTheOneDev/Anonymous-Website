@@ -29,7 +29,7 @@ export function SiteHeader() {
     : "border-line/80 bg-paper/95 text-ink";
 
   return (
-    <header className={`sticky top-0 z-50 border-b shadow-sm transition-colors ${surface}`}>
+    <header className={`sticky top-0 z-50 border-b shadow-sm ${surface}`}>
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
         <BrandLogo light={dark} compact />
         <nav aria-label="Primary" className="hidden items-center gap-6 md:flex">
@@ -37,7 +37,7 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
-              className={`tap-target px-1 text-sm font-medium transition-colors ${
+              className={`tap-target px-1 text-sm font-medium ${
                 dark ? "text-sea-mist hover:text-white" : "text-ink-muted hover:text-petrol"
               }`}
             >
@@ -48,7 +48,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           <Link
             href="/contact"
-            className={`tap-target rounded-full px-5 text-sm font-medium text-white transition-colors ${
+            className={`tap-target rounded-full px-5 text-sm font-medium text-white ${
               dark ? "bg-copper-strong hover:bg-copper" : "bg-petrol hover:bg-copper"
             }`}
           >

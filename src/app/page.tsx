@@ -19,10 +19,7 @@ export default async function Home() {
     <div className="min-h-screen bg-background">
       <SiteHeader />
       <main>
-        <section
-          data-header-theme="dark"
-          className="relative flex min-h-[calc(100svh-72px)] overflow-x-clip bg-[radial-gradient(ellipse_at_top_right,_rgba(156,79,42,0.4),_transparent_45%),linear-gradient(135deg,_#16494a_0%,_#1f5a5a_45%,_#c9dad4_100%)]"
-        >
+        <section className="relative flex min-h-[calc(100svh-72px)] overflow-x-clip bg-[radial-gradient(ellipse_at_top_right,_rgba(156,79,42,0.4),_transparent_45%),linear-gradient(135deg,_#16494a_0%,_#1f5a5a_45%,_#c9dad4_100%)]">
           <div className="absolute inset-0" aria-hidden="true">
             <Image
               src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1920&q=80"
@@ -133,7 +130,7 @@ export default async function Home() {
           </div>
         </section>
 
-        <section data-header-theme="dark" className="bg-petrol">
+        <section className="bg-petrol">
           <Reveal className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-24">
             <div className="max-w-3xl">
               <p className="text-sm font-semibold uppercase tracking-[0.22em] text-sea-mist">Still deciding?</p>

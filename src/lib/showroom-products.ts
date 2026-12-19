@@ -43,6 +43,17 @@ function toBlurUrl(url: string): string {
   return url;
 }
 
+function publicCategory(product: AdminProduct): DemoProduct["category"] {
+  const name = product.name.toLowerCase();
+  if (name.startsWith("iphone") || name.startsWith("galaxy s") || name.startsWith("samsung galaxy")) {
+    return "Phone";
+  }
+  if (name.includes("dell latitude") || name.includes("macbook") || name.includes("laptop")) {
+    return "Gadget";
+  }
+  return product.category;
+}
+
 export function toDemoProduct(product: AdminProduct): DemoProduct | null {
   const images = uniqueImageUrls([product.image, ...product.gallery]);
   if (!images.length) return null;
@@ -51,7 +62,7 @@ export function toDemoProduct(product: AdminProduct): DemoProduct | null {
     return {
       id: product.slug || product.id,
       name: product.name,
-      category: product.category,
+      category: publicCategory(product),
       priceLabel: formatProductPrice({
         pricing_mode: product.pricingMode,
         price_amount: product.price,

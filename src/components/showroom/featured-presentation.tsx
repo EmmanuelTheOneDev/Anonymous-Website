@@ -4,6 +4,7 @@ import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 import type { DemoProduct } from "@/lib/demo-products";
+import { shortProductName } from "@/lib/product-display";
 
 export function FeaturedPresentation({ items }: { items: DemoProduct[] }) {
   const [index, setIndex] = useState(0);
@@ -71,9 +72,9 @@ export function FeaturedPresentation({ items }: { items: DemoProduct[] }) {
                 {product.category}
               </p>
               <h3 className="mt-3 font-[family-name:var(--font-serif)] text-4xl leading-none text-white sm:text-5xl lg:text-6xl">
-                {product.name}
+                {shortProductName(product.name)}
               </h3>
-              <p className="mt-4 text-lg font-semibold text-copper">{product.priceLabel}</p>
+              <p className="mt-4 text-lg font-semibold text-sea-mist">{product.priceLabel}</p>
               <p className="mt-2 text-sm text-sea-mist/90">{product.condition}</p>
             </motion.div>
           </AnimatePresence>
@@ -119,7 +120,7 @@ export function FeaturedPresentation({ items }: { items: DemoProduct[] }) {
         </p>
         <Link
           href="/phones"
-          className="inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/20"
+          className="tap-target gap-2 rounded-full bg-white/10 px-5 text-base font-semibold text-white transition-colors hover:bg-white/20"
         >
           See everything <span aria-hidden="true">→</span>
         </Link>

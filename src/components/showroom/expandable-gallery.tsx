@@ -93,7 +93,7 @@ export function ExpandableGallery({
               type="button"
               onClick={goPrev}
               aria-label="Previous image"
-              className="absolute left-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-petrol shadow-sm transition hover:bg-white"
+              className="absolute left-2 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-petrol shadow-sm transition hover:bg-white"
             >
               <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="m15 18-6-6 6-6" />
@@ -103,7 +103,7 @@ export function ExpandableGallery({
               type="button"
               onClick={goNext}
               aria-label="Next image"
-              className="absolute right-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-petrol shadow-sm transition hover:bg-white"
+              className="absolute right-2 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-petrol shadow-sm transition hover:bg-white"
             >
               <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="m9 6 6 6-6 6" />
@@ -113,10 +113,10 @@ export function ExpandableGallery({
         )}
 
         <div className="pointer-events-none absolute bottom-3 left-3 right-3 z-10 flex items-center justify-between gap-2">
-          <span className="rounded-full bg-black/55 px-3 py-1 text-xs text-white backdrop-blur">
+          <span className="rounded-full bg-black/65 px-3 py-1 text-sm text-white backdrop-blur">
             {index + 1} / {images.length}
           </span>
-          <span className="rounded-full bg-black/55 px-3 py-1 text-xs text-white backdrop-blur">
+          <span className="rounded-full bg-black/65 px-3 py-1 text-sm text-white backdrop-blur">
             {open ? "Tap image to close" : hasMultiple ? "Swipe or tap to view" : "Tap to expand"}
           </span>
         </div>
@@ -149,7 +149,7 @@ export function ExpandableGallery({
       )}
 
       {open ? (
-        <p className="mt-3 text-xs text-ink-muted">
+        <p className="mt-3 text-sm text-ink-muted">
           {hasMultiple
             ? "Swipe, use the arrows, or tap thumbnails to compare angles. Keyboard users can Tab to controls and press Enter."
             : "This is the only photo for this listing."}

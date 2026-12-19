@@ -17,42 +17,42 @@ const services: Service[] = [
     line: "Available now",
     href: "/phones",
     image: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=900&q=80",
-    span: "col-span-2 lg:col-span-2",
+    span: "col-span-1 sm:col-span-2 lg:col-span-2",
   },
   {
     title: "Gadgets",
     line: "Laptops, watches and more",
     href: "/gadgets",
     image: "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=900&q=80",
-    span: "col-span-2 lg:col-span-2",
+    span: "col-span-1 sm:col-span-2 lg:col-span-2",
   },
   {
     title: "Swap",
     line: "Trade your current phone",
     href: "/swap-your-phone",
     image: "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?auto=format&fit=crop&w=900&q=80",
-    span: "col-span-2 lg:col-span-2",
+    span: "col-span-1 sm:col-span-2 lg:col-span-2",
   },
   {
     title: "Source",
     line: "We find the exact device",
     href: "/source-a-gadget",
     image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80",
-    span: "col-span-1 lg:col-span-3",
+    span: "col-span-1 sm:col-span-2 lg:col-span-3",
   },
   {
     title: "Repairs",
     line: "Faults checked and fixed",
     href: "/fix-my-device",
     image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=900&q=80",
-    span: "col-span-1 lg:col-span-3",
+    span: "col-span-1 sm:col-span-2 lg:col-span-3",
   },
 ];
 
 export function ServiceShowcase() {
   const reduce = useReducedMotion();
   return (
-    <div className="grid grid-cols-2 gap-3 lg:grid-cols-6">
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6">
       {services.map((s, i) => (
         <motion.div
           key={s.href}
@@ -70,7 +70,7 @@ export function ServiceShowcase() {
               src={s.image}
               alt={s.title}
               fill
-              sizes="(max-width: 1024px) 50vw, 33vw"
+              sizes="(max-width: 639px) 100vw, (max-width: 1024px) 50vw, 33vw"
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.09]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0c2020]/95 via-[#0c2020]/35 to-[#0c2020]/10 transition-opacity duration-300 group-hover:opacity-80" />

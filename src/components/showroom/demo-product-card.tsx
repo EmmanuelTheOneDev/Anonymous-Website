@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import type { DemoProduct } from "@/lib/demo-products";
+import { shortProductName } from "@/lib/product-display";
 
 export const detailLinkClass =
   "inline-flex w-full items-center justify-center gap-2 rounded-full border border-petrol/25 px-5 py-2.5 text-sm font-semibold text-petrol transition-colors hover:border-petrol hover:bg-petrol hover:text-white";
@@ -36,12 +37,12 @@ export function DemoProductCard({ product, index }: { product: DemoProduct; inde
       </div>
       <div className="flex flex-1 flex-col p-5">
         <h3 className="font-[family-name:var(--font-display)] text-lg font-semibold tracking-tight text-petrol">
-          {product.name}
+          {shortProductName(product.name)}
         </h3>
-        <p className="mt-1 text-sm text-ink-muted">{product.condition}</p>
-        <p className="mt-3 text-base font-semibold text-copper">{product.priceLabel}</p>
+        <p className="mt-1 text-base text-ink-muted">{product.condition}</p>
+        <p className="mt-3 text-lg font-semibold text-copper">{product.priceLabel}</p>
         <div className="mt-auto pt-5">
-          <Link href={`/products/${product.id}`} className={detailLinkClass}>
+          <Link href={`/products/${product.id}`} className={`${detailLinkClass} tap-target text-base`}>
             More details <span aria-hidden="true">→</span>
           </Link>
         </div>

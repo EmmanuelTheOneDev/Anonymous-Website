@@ -2,7 +2,9 @@
 
 /* Anonymous — brand tokens */
 :root {
-  --copper: #c47a5c;
+  --copper: #9c4f2a;
+  --copper-strong: #8d4627;
+  --copper-hover: #7d3d1f;
   --sea-mist: #c9dad4;
   --deep-petrol: #16494a;
   --paper: #fbfaf8;
@@ -18,11 +20,15 @@
 @theme inline {
   --color-background: var(--paper);
   --color-foreground: var(--ink);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-muted: var(--ink-muted);
   --color-copper: var(--copper);
+  --color-copper-strong: var(--copper-strong);
   --color-sea-mist: var(--sea-mist);
   --color-petrol: var(--deep-petrol);
-  --color-paper-2: var(--paper-2);
-  --color-muted: var(--ink-muted);
   --color-line: var(--line);
   --font-sans: var(--font-body);
   --font-mono: var(--font-mono);
@@ -38,6 +44,16 @@ html,
 body {
   background: var(--paper);
   color: var(--ink);
+}
+
+/* Anchor targets clear the sticky header */
+[id] {
+  scroll-margin-top: 5.5rem;
+}
+@media (min-width: 768px) {
+  [id] {
+    scroll-margin-top: 6.5rem;
+  }
 }
 
 body {
@@ -76,6 +92,26 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--copper);
+}
+
+/* Keep mobile form controls at 16px+ so iOS Safari does not zoom on focus. */
+.field-control {
+  min-height: 44px;
+  font-size: 16px;
+}
+
+.field-checkbox {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  min-height: 22px;
+}
+
+/* Tap links and buttons should be at least 44px tall. */
+.tap-target {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
 }
 
 @media (prefers-reduced-motion: reduce) {

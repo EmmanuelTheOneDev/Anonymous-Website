@@ -57,18 +57,18 @@ export function RequestForm({
     <form onSubmit={onSubmit} className="space-y-4">
       {fields.map((field) => (
         <label key={field.name} className="block">
-          <span className="mb-1 block text-sm font-medium text-ink">{field.label}{field.required ? " *" : ""}</span>
+          <span className="mb-2 block text-base font-medium text-ink">{field.label}{field.required ? " *" : ""}</span>
           {field.type === "textarea" ? (
             <textarea
               name={field.name}
               required={field.required}
               placeholder={field.placeholder}
-              className="w-full rounded-xl border border-line bg-white px-3 py-2 text-sm outline-none ring-copper/30 focus:ring-4"
+              className="field-control w-full rounded-xl border border-line bg-white px-4 py-3 text-base leading-6 outline-none ring-copper/30 focus:ring-4"
               rows={4}
             />
           ) : field.type === "checkbox" ? (
-            <span className="flex items-start gap-3 rounded-xl border border-line bg-paper-2 px-3 py-3 text-sm text-ink-muted">
-              <input type="checkbox" name={field.name} required={field.required} className="mt-1 h-4 w-4 accent-[var(--copper)]" />
+            <span className="flex min-h-[56px] items-start gap-3 rounded-xl border border-line bg-paper-2 px-4 py-3 text-base leading-6 text-ink">
+              <input type="checkbox" name={field.name} required={field.required} className="field-checkbox mt-0.5 accent-[var(--copper-strong)]" />
               <span>{field.placeholder}</span>
             </span>
           ) : (
@@ -77,7 +77,7 @@ export function RequestForm({
               type={field.type || "text"}
               required={field.required}
               placeholder={field.placeholder}
-              className="w-full rounded-xl border border-line bg-white px-3 py-2 text-sm outline-none ring-copper/30 focus:ring-4"
+              className="field-control w-full rounded-xl border border-line bg-white px-4 py-3 text-base outline-none ring-copper/30 focus:ring-4"
             />
           )}
         </label>
@@ -95,7 +95,7 @@ export function RequestForm({
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex rounded-full bg-[#1f7a5a] px-5 py-3 text-sm font-semibold text-white hover:opacity-95"
+            className="tap-target mt-4 rounded-full bg-[#1f7a5a] px-5 text-base font-semibold text-white hover:opacity-95"
           >
             Continue to chat
           </a>
@@ -104,7 +104,7 @@ export function RequestForm({
         <button
           type="submit"
           disabled={status === "saving"}
-          className="rounded-full bg-petrol px-5 py-3 text-sm font-semibold text-white hover:bg-petrol/90 disabled:opacity-60"
+          className="tap-target rounded-full bg-petrol px-5 text-base font-semibold text-white hover:bg-petrol/90 disabled:opacity-60"
         >
           {status === "saving" ? "Saving request..." : submitLabel}
         </button>
